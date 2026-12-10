@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101418">
+<title>QuickCam 設定</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../icons/settings-192.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="settings">
+  <h1>QuickCam 設定</h1>
+  <p class="sub">変更は自動で保存され、次回の録画から反映されます。</p>
+
+  <div class="field">
+    <label for="camera">使うカメラ</label>
+    <select id="camera">
+      <option value="">自動（下の向きで選ぶ）</option>
+    </select>
+    <div class="note" id="cameraNote">
+      カメラ名を表示するには許可が必要です。
+      <button type="button" id="loadCameras" class="secondary" style="padding:6px 12px">カメラ一覧を取得</button>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="facing">自動のときの向き</label>
+    <select id="facing">
+      <option value="environment">背面カメラ（外向き）</option>
+      <option value="user">前面カメラ（自分向き）</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="resolution">解像度</label>
+    <select id="resolution"></select>
+    <div class="note">カメラが対応していない解像度は、近いものに自動調整されます。</div>
+  </div>
+
+  <div class="field">
+    <label for="fps">フレームレート</label>
+    <select id="fps">
+      <option value="15">15 fps（軽い）</option>
+      <option value="24">24 fps</option>
+      <option value="30">30 fps（おすすめ）</option>
+      <option value="60">60 fps（重い）</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="quality">画質（ビットレート）</label>
+    <select id="quality">
+      <option value="low">低（ファイル小・軽い）</option>
+      <option value="standard">標準（おすすめ）</option>
+      <option value="high">高（ファイル大）</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label class="check"><input type="checkbox" id="audio"> 音声も一緒に録る</label>
+  </div>
+
+  <div class="field">
+    <label for="prefix">ファイル名の先頭</label>
+    <input type="text" id="prefix" maxlength="32">
+    <div class="note">例：<span id="prefixExample"></span></div>
+  </div>
+
+  <div class="field">
+    <label class="check"><input type="checkbox" id="autoClose"> 保存後に録画ウィンドウを自動で閉じる</label>
+  </div>
+
+  <div class="field">
+    <label>プレビュー（設定画面だけ）</label>
+    <video id="preview" autoplay muted playsinline></video>
+    <div class="row" style="margin-top:10px">
+      <button type="button" id="previewBtn" class="secondary">プレビュー開始</button>
+      <span class="note" id="previewNote"></span>
+    </div>
+    <div class="note">録画画面では軽くするためプレビューは表示されません。</div>
+  </div>
+
+  <p class="saved" id="saved"></p>
+  <div class="row">
+    <a href="../record/">録画画面を開く</a>
+    <a href="../">トップへ</a>
+  </div>
+</main>
+<script src="../shared.js"></script>
+<script src="settings.js"></script>
+</body>
+</html>

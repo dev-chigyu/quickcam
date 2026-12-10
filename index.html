@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101418">
+<title>QuickCam</title>
+<link rel="icon" href="icons/record-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="landing">
+  <h1>QuickCam</h1>
+  <p>
+    アイコンを押すだけでカメラ録画が始まる、Chromebook向けの軽量録画アプリです。
+    プレビューを表示しないので動作が軽く、画面をタップすると停止して
+    ダウンロードフォルダに自動保存されます。動画は端末の外に送信されません。
+  </p>
+
+  <div class="cards">
+    <a class="card" href="record/">
+      <img src="icons/record-192.png" alt="">
+      <h2>録画</h2>
+      <p>開いた瞬間に録画開始。タップ／スペースキーで停止して保存。</p>
+    </a>
+    <a class="card" href="settings/">
+      <img src="icons/settings-192.png" alt="">
+      <h2>カメラ設定</h2>
+      <p>前面／背面カメラ、解像度、fps、音声などを設定。</p>
+    </a>
+  </div>
+
+  <h2>インストール方法（Chromebook）</h2>
+  <ol>
+    <li>まず「カメラ設定」を開き、アドレスバーのインストールアイコンからインストールする。</li>
+    <li>設定画面で使うカメラなどを決める（初回はカメラの許可が必要）。</li>
+    <li>このページに戻り、「録画」を開いて同じようにインストールする。</li>
+    <li>ランチャーで2つのアイコンを右クリック（長押し）して、シェルフに固定する。</li>
+    <li>以後はシェルフの「録画」アイコンを押すだけで録画が始まる。</li>
+  </ol>
+  <p>
+    一度インストールすれば、オフラインでも使えます。
+    保存形式は端末が対応していればMP4、そうでなければWebMになります。
+  </p>
+</main>
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  }
+</script>
+</body>
+</html>

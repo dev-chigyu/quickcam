@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101418">
+<title>QuickCam 録画</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../icons/record-192.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="gear" id="gear" href="../settings/" title="設定" aria-label="設定">⚙</a>
+<main class="record-main" id="main">
+  <div class="rec-dot" aria-hidden="true"></div>
+  <div class="rec-status" id="status">カメラを起動中…</div>
+  <div class="rec-time" id="time">0:00</div>
+  <div class="rec-meta" id="meta"></div>
+  <div class="rec-hint" id="hint"></div>
+  <div class="rec-actions">
+    <button id="again" type="button">もう一度録画</button>
+    <button id="toSettings" type="button" class="secondary">設定</button>
+  </div>
+</main>
+<script src="../shared.js"></script>
+<script src="record.js"></script>
+</body>
+</html>
